@@ -9,7 +9,62 @@ bookings = {}
 # Workstream A - Flights & Seats
 # Adds a new flight and creates its seat map.
 def add_flight():
-    pass
+    origin = input("enter origin: ")
+    while origin == "":
+        print("origin cannot be blank.")
+        origin = input("enter origin: ").strip()
+
+    destination = input("enter destination: ")
+    while destination == "":
+        print("destination cannot be blank.")
+        destination = input("enter destination: ").strip()
+
+    while True:
+        try:
+            price = float(input("enter price: "))
+            if price > 0:
+                break
+            print("price must be greater than 0.")
+        except ValueError:
+            print("price must be a valid number.")
+
+    while True:
+        try:
+            rows = int(input("enter number of rows: "))
+            if 1 <= rows <= 9:
+                break
+            print("Rows must be between 1 and 9.")
+        except ValueError:
+            print("Please enter a whole number.")
+
+            while True:
+                try:
+                    seats_per_row = int(input("enter number of seats per row: "))
+                    if 1 <= seats_per_row <= 6:
+                        break
+                    print("Seats per row must be between 1 and 6.")
+                except ValueError:
+                    print("Please enter a whole number.")
+
+                    seats = []
+
+                    for row in range(rows):
+                        row_seats = []
+                        for seat in range(seats_per_row):
+                            row_seats.append(" ")
+                        seats.append(row_seats)
+
+                        flight_id = "F" + str(len(flights) + 1)
+
+                        flights[flight_id] = {
+                            "origin": origin,
+                            "destination": destination,
+                            "price": price,
+                            "seats": seats,
+                            "waitlist": []
+                        }
+
+                        print(f"Flight {flight_id} added successfully from {origin} to {destination} at R{price:.2f} {rows} rows and {seats_per_row} seats per row.")
 
 # Workstream A - Flights & Seats
 # Converts a seat label such as 2C into row and column indexes.
@@ -76,4 +131,3 @@ while True:
         break
 
     print("Option not implemented yet. Please select another option.")
-    
