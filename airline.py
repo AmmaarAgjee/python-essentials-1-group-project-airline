@@ -119,13 +119,51 @@ def register_passenger():
 # Workstream B - People & Bookings
 # Books a passenger into a seat.
 def book_seat():
-    pass
+    passenger_id = input("Enter passenger ID: ").strip()
+    if passenger_id not in passengers:
+        print("Passenger ID not found.")
+        return
+    flight_id = input("Enter flight ID: ").strip()
+    if flight_id not in flights:
+        print("Flight ID not found.")
+        return
+    taken, total = seat_count(flights[flight_id]["seats"])
+    if taken >= total:
+        choice = input("Flight is full. Would you like to be added to the waitlist? (y/n): ").strip().lower()
+        if choice == 'y':
+            if passenger_id in flights[flight_id]["waitlist"]:
+                print("Passenger is already in the waitlist.")
+            else:
+                flights[flight_id]["waitlist"].append(passenger_id)
+                print("Passenger added to the waitlist.")
+        return
 
-# Workstream B - People & Bookings
-# Cancels an existing booking.
-def cancel_booking():
-    pass
+    seat_label = input("Enter seat label (e.g., 2C): ").strip().upper()
+    row_index, col_index = seat_label_to_index(seat_label)
+    if row_index is None or col_index is None:
+        print("Invalid seat label.")
+        return
 
+    if row_index >= len(flights[flight_id]["seats"]) or col_index >= len(flights[flight_id]["seats"][0]):
+        print("Seat does not exist on this flight.")
+        return  
+    
+    if flights[flight_id]["seats"][row_index][col_index] != " ":
+        print("Seat is already taken.")
+        return
+    for booking in bookings.values():
+        if booking["passenger_id"] == passenger_id and booking["flight_id"] == flight_id:
+            print("Passenger is already booked on this flight.")
+            return
+    
+    flights[flight_id]["seats"][row_index][col_index] = "x"
+    booking_id = "BK" + str(len(bookings) + 1)
+    bookings[booking_id] = {
+        "passenger_id": passenger_id,
+        "flight_id": flight_id,
+        "seat": seat_label
+    }
+    print(f"booking {booking_id} created successfully.")
 # Workstream B - People & Bookings
 # Changes a passenger's seat.
 def change_seat():
@@ -161,8 +199,14 @@ while True:
 
     choice = input("Enter your choice (1-9): ")
 
-    if choice == "9":
+    if choice == "1":
+        add_flight()
+    elif choice == "2":
+        register_passenger()
+    elif choice == "3":
+        book_seat()
+    elif choice == "9":
         print("Goodbye!")
         break
-
-    print("Option not implemented yet. Please select another option.")
+    else:
+        print("Option not implemented yet. Please select another option.")
