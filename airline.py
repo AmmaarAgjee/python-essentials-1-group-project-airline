@@ -23,7 +23,7 @@ def add_flight():
         try:
             price = float(input("enter price: "))
             if price > 0:
-                break
+                continue
             print("price must be greater than 0.")
         except ValueError:
             print("price must be a valid number.")
@@ -32,7 +32,7 @@ def add_flight():
         try:
             rows = int(input("enter number of rows: "))
             if 1 <= rows <= 9:
-                break
+                continue
             print("Rows must be between 1 and 9.")
         except ValueError:
             print("Please enter a whole number.")
@@ -41,7 +41,7 @@ def add_flight():
                 try:
                     seats_per_row = int(input("enter number of seats per row: "))
                     if 1 <= seats_per_row <= 6:
-                        break
+                       continue
                     print("Seats per row must be between 1 and 6.")
                 except ValueError:
                     print("Please enter a whole number.")
@@ -93,13 +93,28 @@ def seat_label_to_index(label):
     
 # Workstream A - Flights & Seats
 # Counts taken seats and total seats.
-def seat_count():
-    pass
+def seat_count(seats):
+    taken = 0
+    total = 0
+    for row in seats:
+        for seat in row:
+            total += 1
+            if seat != " ":
+                taken += 1
+    return taken, total
 
 # Workstream B - People & Bookings
 # Registers a new passenger.
 def register_passenger():
-    pass
+    while True:
+        name = input("Enter passenger name: ").strip()
+        if name == "":
+            print("Name cannot be blank.")
+            continue
+        passenger_id = "P" + str(len(passengers) + 1)
+        passengers[passenger_id] = {"name": name}
+        print(f"Passenger {name} registered successfully with ID {passenger_id}: {name}.")
+
 
 # Workstream B - People & Bookings
 # Books a passenger into a seat.
