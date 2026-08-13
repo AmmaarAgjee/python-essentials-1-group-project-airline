@@ -68,9 +68,29 @@ def add_flight():
 
 # Workstream A - Flights & Seats
 # Converts a seat label such as 2C into row and column indexes.
-def seat_label_to_index():
-    pass
+def seat_label_to_index(label):
+    # Convert a seat label like '2C' to zero-based (row_index, col_index).
+    if not isinstance(label, str):
+        return (None, None)
 
+    label = label.strip().upper()
+
+    # Expect labels like '1A' .. '9F' (one digit row and one letter column)
+    if len(label) != 2:
+        return (None, None)
+
+    row_char, col_char = label[0], label[1]
+    if not row_char.isdigit() or not col_char.isalpha():
+        return (None, None)
+
+    row_index = int(row_char) - 1
+    col_index = ord(col_char) - ord('A')
+
+    if (row_index < 0) or (row_index > 8) or (col_index < 0) or (col_index > 5):
+        return (None, None)
+
+    return (row_index, col_index)
+    
 # Workstream A - Flights & Seats
 # Counts taken seats and total seats.
 def seat_count():
